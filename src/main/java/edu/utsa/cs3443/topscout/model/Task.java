@@ -93,7 +93,7 @@ public class Task {
      * @return the completion percentage as an integer from 0 to 100;
      *         returns 100 if the task contains no fields
      */
-    public int getCompletionPercentage() {
+    public int getCompletionPercent() {
         int totalFields = 0;
         int completedFields = 0;
 
