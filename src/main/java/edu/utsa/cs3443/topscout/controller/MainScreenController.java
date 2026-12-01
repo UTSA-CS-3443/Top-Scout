@@ -69,8 +69,13 @@ public class MainScreenController extends BaseScreenController {
         dialog.setHeaderText("Name your Eagle project");
         dialog.setContentText("Project name:");
         dialog.setGraphic(null);
-        Image logo = new Image(getClass().getResourceAsStream(BOYSCOUT_LOGO));
-        ((Stage)dialog.getDialogPane().getScene().getWindow()).getIcons().add(logo);
+        try {
+            Image logo = new Image(getClass().getResourceAsStream(BOYSCOUT_LOGO));
+            ((Stage) dialog.getDialogPane().getScene().getWindow()).getIcons().add(logo);
+        }catch (NullPointerException e){
+            e.printStackTrace();
+        }
+
         Optional<String> answer = dialog.showAndWait();
 
         if (answer.isEmpty() || answer.get().isBlank()) {
