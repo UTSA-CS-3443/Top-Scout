@@ -1,28 +1,16 @@
 package edu.utsa.cs3443.topscout.model;
-
 import edu.utsa.cs3443.topscout.model.fields.Field;
 import java.util.ArrayList;
 
 /**
- * Represents one checklist item in the application, corresponding to
- * one screen in the app. A task contains sections and their fields,
- * and can determine whether it is complete.
+ * One checklist item, which is one screen in the app. Holds its sections and can tell whether it is complete.
  */
 public class Task {
-
-    /** Unique identifier for this task. */
+    
     String id;
-
-    /** Display title of this task. */
     String title;
-
-    /** Description providing additional information about this task. */
     String description;
-
-    /** Indicates whether this task should be included in progress tracking. */
     boolean tracked;
-
-    /** List of sections contained in this task. */
     ArrayList<Section> sections;
 
     /**
@@ -109,8 +97,12 @@ public class Task {
         int totalFields = 0;
         int completedFields = 0;
 
+        // Only required fields count, the same rule isComplete() uses, so 100% means the task is complete
         for (Section section : sections) {
             for (Field field : section.getFields()) {
+                if (!field.isRequired()) {
+                    continue;
+                }
                 totalFields++;
                 if (field.isFilled()) {
                     completedFields++;
@@ -119,10 +111,10 @@ public class Task {
         }
 
         if (totalFields == 0) {
-            return 100; // If there are no fields, consider it complete
+            return 100; // If nothing is required, consider it complete
         }
 
-        return (int) Math.round((double) (completedFields * 100) / totalFields); // I added a cast to double to ensure proper division and rounding
+        return (int) Math.round((double) (completedFields * 100) / totalFields);
     }
 
     /**
@@ -154,75 +146,28 @@ public class Task {
                 ", sections=" + sections +
                 '}';
     }
-
-    /**
-     * Retrieves the unique identifier of this task.
-     *
-     * @return the task ID
-     */
     public String getId() {
         return id;
     }
 
-    /**
-     * Updates the unique identifier of this task.
-     *
-     * @param id the new task ID
-     */
     public void setId(String id) {
         this.id = id;
     }
-
-    /**
-     * Retrieves the title of this task.
-     *
-     * @return the task title
-     */
     public String getTitle() {
         return title;
     }
-
-    /**
-     * Updates the title of this task.
-     *
-     * @param title the new task title
-     */
     public void setTitle(String title) {
         this.title = title;
     }
-
-    /**
-     * Retrieves the description of this task.
-     *
-     * @return the task description
-     */
     public String getDescription() {
         return description;
     }
-
-    /**
-     * Updates the description of this task.
-     *
-     * @param description the new task description
-     */
     public void setDescription(String description) {
         this.description = description;
     }
-
-    /**
-     * Checks whether this task is being tracked for project progress.
-     *
-     * @return true if the task is tracked, otherwise false
-     */
     public boolean isTracked() {
         return tracked;
     }
-
-    /**
-     * Sets whether this task should be included in progress tracking.
-     *
-     * @param tracked true to track this task, otherwise false
-     */
     public void setTracked(boolean tracked) {
         this.tracked = tracked;
     }

@@ -1,11 +1,8 @@
 package edu.utsa.cs3443.topscout.model;
-
 import java.util.ArrayList;
 
 /**
- * Represents one of the three stages of a project: The Proposal,
- * Before The Project, or After The Project.
- * Each stage holds a list of tasks and tracks its own progress.
+ * One of the three stages (The Proposal, Before The Project, After The Project). Holds a list of tasks and reports its own progress.
  */
 public class ProjectStage {
 
@@ -56,7 +53,7 @@ public class ProjectStage {
     public int getCompletedTaskCount() {
         int count = 0;
         for (Task task : tasks) {
-            if (task.isComplete()) {
+            if (task.tracked && task.isComplete()) { // untracked tasks (notes) never count toward progress
                 count++;
             }
         }

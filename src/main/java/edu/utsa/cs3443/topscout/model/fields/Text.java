@@ -1,9 +1,7 @@
 package edu.utsa.cs3443.topscout.model.fields;
 
 /**
- * Represents a single-line text field in a form.
- * Extends TextArea to inherit common field properties
- * and store text as its value.
+ * A single-line text answer. A line break is not allowed in the answer.
  */
 public class Text extends TextArea {
 
@@ -43,7 +41,7 @@ public class Text extends TextArea {
      */
     @Override
     public boolean setValue(String text) {
-        if(text.matches(".*\n.*"))
+        if (text == null || text.contains("\n") || text.contains("\r"))
             return false;
         return super.setValue(text);
     }

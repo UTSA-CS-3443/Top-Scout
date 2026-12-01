@@ -1,42 +1,60 @@
 package edu.utsa.cs3443.topscout.model.fields;
 
+import java.util.ArrayList;
+
 /**
- * Represents a radio button field in a form.
- * Extends Field to include a selection state indicating
- * whether the radio button is currently selected.
+ * A group of radio buttons where the Scout picks one choice, such as Troop,
+ * Crew, or Skipper. Stores the choices and the one that is selected.
  */
 public class RadioButton extends Field {
-    private boolean selected;
 
-    /**
-     * Constructs a new RadioButton with the specified properties.
-     *
-     * @param id the unique identifier of the radio button
-     * @param label the display label of the radio button
-     * @param hint the hint or instructional text for the radio button
-     * @param required whether the radio button is required
-     * @param selected whether the radio button is initially selected
-     */
-    public RadioButton(String id, String label, String hint, boolean required, boolean selected) {
+    private ArrayList<String> options;
+    private String value;
+
+    public RadioButton(String id, String label, String hint, boolean required,
+                       ArrayList<String> options, String value) {
         super(id, label, hint, required);
-        this.selected = selected;
+        this.options = (options == null) ? new ArrayList<>() : options;
+        this.value = (value == null) ? "" : value;
+    }
+
+    public ArrayList<String> getOptions() {
+        return options;
+    }
+
+    public String getValue() {
+        return value;
     }
 
     /**
-     * Checks whether the radio button is currently selected.
+     * Selects a choice. The value must be empty (nothing selected) or one of the options.
      *
-     * @return true if the radio button is selected; false otherwise
+     * @return true if accepted, false if the value is not one of the options
      */
-    public boolean isSelected() {
-        return selected;
+    public boolean setValue(String value) {
+        if (value == null || (!value.isEmpty() && !options.contains(value))) {
+            return false;
+        }
+        this.value = value;
+        return true;
     }
 
-    /**
-     * Updates the selection state of the radio button.
-     *
-     * @param selected the new selection state
-     */
-    public void setSelected(boolean selected) {
-        this.selected = selected;
+    @Override
+    public void clear() {
+        super.clear();
+        this.value = "";
+    }
+
+    @Override
+    public boolean isFilled() {
+        return super.isFilled() && !value.isEmpty();
+    }
+
+    @Override
+    public String toString() {
+        return "RadioButton{" +
+                "options=" + options +
+                ", value='" + value + '\'' +
+                "} " + super.toString();
     }
 }

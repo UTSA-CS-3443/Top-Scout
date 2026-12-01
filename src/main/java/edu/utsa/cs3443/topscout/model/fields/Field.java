@@ -27,15 +27,9 @@ public class Field {
         this.required = required;
     }
 
-    /**
-     * Clears all field properties by setting the strings to null
-     * and the required status to false.
-     */
+    /** Empties the Scout's answer. A field keeps its id, label, hint, and required flag. */
     public void clear() {
-        this.id = null;
-        this.label = null;
-        this.hint = null;
-        this.required = false;
+        // Subclasses clear their own answer. The question itself stays.
     }
 
     /**
