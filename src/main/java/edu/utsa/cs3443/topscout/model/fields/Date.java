@@ -18,6 +18,12 @@ public class Date extends TextArea {
         super(id, label, hint, required, value);
     }
 
+    /**
+     * Returns a string representation of the Date field,
+     * including its date value and inherited field properties.
+     *
+     * @return a formatted string containing the date information
+     */
     public String toString() {
         return "Date{" +
                 "date='" + getValue() + '\'' +

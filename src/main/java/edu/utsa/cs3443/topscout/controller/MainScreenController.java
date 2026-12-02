@@ -21,6 +21,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.stage.Stage;
 
 /**
  * Controls the home screen (main-view.fxml): shows the saved projects and lets
@@ -30,6 +31,9 @@ public class MainScreenController extends BaseScreenController {
 
     /** The trash icon shown on each project row. */
     private static final String TRASH_ICON = "/edu/utsa/cs3443/topscout/images/trash_button.png";
+
+    /** The boyscout logo shown on the new project dialog. */
+    private static final String BOYSCOUT_LOGO = "/edu/utsa/cs3443/topscout/images/boy_scout_logo.png";
 
     /** The screen that shows one project's Proposal tasks. */
     private static final String OVERVIEW_SCREEN = "project-overview-view.fxml";
@@ -64,6 +68,14 @@ public class MainScreenController extends BaseScreenController {
         dialog.setTitle("New Project");
         dialog.setHeaderText("Name your Eagle project");
         dialog.setContentText("Project name:");
+        dialog.setGraphic(null);
+        try {
+            Image logo = new Image(getClass().getResourceAsStream(BOYSCOUT_LOGO));
+            ((Stage) dialog.getDialogPane().getScene().getWindow()).getIcons().add(logo);
+        }catch (NullPointerException e){
+            e.printStackTrace();
+        }
+
         Optional<String> answer = dialog.showAndWait();
 
         if (answer.isEmpty() || answer.get().isBlank()) {
