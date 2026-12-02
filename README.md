@@ -49,7 +49,7 @@ The first run takes a minute while the dependencies download. The Top Scout home
 Each project is saved as its own file on your computer, in a hidden folder in your home directory: `~/.topscout/projects/` (on Windows, `C:\Users\<your name>\.topscout\projects\`). The folder is created the first time you create a project. To start fresh, delete a project from the home screen or delete that folder.
 
 ## UML Diagram
-[Top Scout UML Diagram (PDF)](TopScout/UML.pdf)
+[Top Scout UML Diagram (PDF)](https://drive.google.com/file/d/1zNFish5DBugjZvJedywDZnyipdnOx2ff/view?usp=sharing)
 
 ## Video Demonstration
 [Top Scout Demo](https://drive.google.com/file/d/1gp7wmvM8BYxGdNJVx901RJadCeNVd5Wq/view?usp=drive_link)
