@@ -68,7 +68,9 @@ public class MainScreenController extends BaseScreenController {
         dialog.setTitle("New Project");
         dialog.setHeaderText("Name your Eagle project");
         dialog.setContentText("Project name:");
-        dialog.setGraphic(null);
+        dialog.setGraphic(null); // no big picture inside the dialog
+        // Use the Boy Scout logo as the dialog's window icon. If the file is
+        // missing the dialog still works, just without the icon.
         try {
             Image logo = new Image(getClass().getResourceAsStream(BOYSCOUT_LOGO));
             ((Stage) dialog.getDialogPane().getScene().getWindow()).getIcons().add(logo);
@@ -146,6 +148,12 @@ public class MainScreenController extends BaseScreenController {
      */
     private class ProjectCell extends ListCell<Project> {
 
+        /**
+         * Builds the row for one project, or empties the cell if there is none.
+         *
+         * @param project the project to show, or null for an empty row
+         * @param empty   true if this cell has no project to show
+         */
         @Override
         protected void updateItem(Project project, boolean empty) {
             super.updateItem(project, empty);

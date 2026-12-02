@@ -10,6 +10,14 @@ import javafx.scene.control.ToggleGroup;
  */
 public class ProposalContactInformationController extends TaskScreenController {
 
+    // Each box is named after the person it belongs to, followed by what it holds:
+    //   ESC = Eagle Scout Candidate, CUI = Current Unit Information,
+    //   UL = Unit Leader, UCC = Unit Committee Chair,
+    //   UDC / UAC = Unit Advancement Coordinator, PB = Project Beneficiary,
+    //   PBR = Project Beneficiary Representative, YCSC = Council Service Center,
+    //   CDP = Council or District Project Approval Representative, PC = Project Coach.
+    // The names must match the fx:id values in proposal-contact-information.fxml.
+
     // Eagle Scout Candidate
     @FXML private TextField ESCname, ESCdob, ESCemail, ESCbsa, ESCadd, ESCcity, ESCstate, ESCzip, ESCemail1, ESClbrd;
 

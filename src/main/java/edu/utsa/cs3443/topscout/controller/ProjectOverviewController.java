@@ -25,15 +25,30 @@ public class ProjectOverviewController extends BaseScreenController implements T
     /** The id of The Proposal stage in the template. */
     private static final String PROPOSAL = "proposal";
 
+    /** The home screen. */
     private static final String HOME_SCREEN = "main-view.fxml";
 
+    /** The project name in the header. Linked to fx:id="nameOfProject". */
     @FXML private Label nameOfProject;
+
+    /** Bar showing how much of The Proposal is done. Linked to fx:id="proposalProgress". */
     @FXML private ProgressBar proposalProgress;
 
+    // One button per Proposal task. Each button's graphic is a progress circle.
+
+    /** Opens Contact Information. */
     @FXML private Button contactInfo1;
+
+    /** Opens Project Description and Benefit. */
     @FXML private Button projDescBenefits;
+
+    /** Opens Supplies and Cost. */
     @FXML private Button suppliesCosts;
+
+    /** Opens Logistics and Safety. */
     @FXML private Button logisticsSafety;
+
+    /** Opens Project Notes. */
     @FXML private Button projectNotes;
 
     /**
@@ -64,26 +79,51 @@ public class ProjectOverviewController extends BaseScreenController implements T
         }
     }
 
+    /**
+     * Called when the user clicks Contact Information.
+     *
+     * @param event the click event
+     */
     @FXML
     public void goToContactInfo(ActionEvent event) {
         openTask("proposal-contact-information");
     }
 
+    /**
+     * Called when the user clicks Project Description and Benefit.
+     *
+     * @param event the click event
+     */
     @FXML
     public void goToProjDescBenefits(ActionEvent event) {
         openTask("proposal-project-description");
     }
 
+    /**
+     * Called when the user clicks Supplies and Cost.
+     *
+     * @param event the click event
+     */
     @FXML
     public void goToSuppliesCost(ActionEvent event) {
         openTask("proposal-supplies-and-cost");
     }
 
+    /**
+     * Called when the user clicks Logistics and Safety.
+     *
+     * @param event the click event
+     */
     @FXML
     public void goToLogisticsSafety(ActionEvent event) {
         openTask("proposal-logistics-and-safety");
     }
 
+    /**
+     * Called when the user clicks Project Notes.
+     *
+     * @param event the click event
+     */
     @FXML
     public void goToProjNotes(ActionEvent event) {
         openTask("proposal-project-notes");

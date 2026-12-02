@@ -50,6 +50,10 @@ public abstract class TaskScreenController extends BaseScreenController
     @FXML
     protected Label nameOfProject;
 
+    /**
+     * Kept for every screen to call when it opens. It does nothing right now,
+     * because the header label already gets its text from the screen's FXML file.
+     */
     protected void showProjectName() {
         // The header label already shows this screen's title from the FXML file
     }

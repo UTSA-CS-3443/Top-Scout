@@ -78,14 +78,14 @@
                   "id": "phone",
                   "label": "Preferred Telephone",
                   "type": "text",
-                  "required": false,
+                  "required": true,
                   "value": ""
                 },
                 {
                   "id": "board-of-review-date",
                   "label": "Life Board of Review Date",
                   "type": "date",
-                  "required": false,
+                  "required": true,
                   "value": ""
                 }
               ]
@@ -116,14 +116,14 @@
                   "id": "district",
                   "label": "Name of District",
                   "type": "text",
-                  "required": false,
+                  "required": true,
                   "value": ""
                 },
                 {
                   "id": "council",
                   "label": "Name of Council",
                   "type": "text",
-                  "required": false,
+                  "required": true,
                   "value": ""
                 }
               ]
@@ -188,7 +188,7 @@
                   "id": "advancement-coordinator",
                   "label": "Unit Advancement Coordinator",
                   "type": "contact",
-                  "required": false,
+                  "required": true,
                   "contact": {
                     "name": "",
                     "phone": "",
@@ -250,7 +250,7 @@
                   "id": "council-service-center",
                   "label": "Your Council Service Center",
                   "type": "contact",
-                  "required": false,
+                  "required": true,
                   "contact": {
                     "name": "",
                     "phone": "",
@@ -271,7 +271,7 @@
                   "id": "approval-rep",
                   "label": "Council or District Project Approval Representative",
                   "type": "contact",
-                  "required": false,
+                  "required": true,
                   "contact": {
                     "name": "",
                     "phone": "",
@@ -292,7 +292,7 @@
                   "id": "project-coach",
                   "label": "Project Coach",
                   "type": "contact",
-                  "required": false,
+                  "required": true,
                   "contact": {
                     "name": "",
                     "phone": "",
@@ -442,7 +442,7 @@
                   "id": "other-needs",
                   "label": "What other needs do you think you might encounter?",
                   "type": "textarea",
-                  "required": false,
+                  "required": true,
                   "value": ""
                 }
               ]
