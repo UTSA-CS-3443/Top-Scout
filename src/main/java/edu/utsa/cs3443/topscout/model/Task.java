@@ -6,11 +6,20 @@ import java.util.ArrayList;
  * One checklist item, which is one screen in the app. Holds its sections and can tell whether it is complete.
  */
 public class Task {
-    
+
+    /** Unique identifier of this task, such as "contact-information". */
     String id;
+
+    /** Title shown for this task on the overview screen. */
     String title;
+
+    /** Short explanation of what the Scout does on this task's screen. */
     String description;
+
+    /** True if this task counts toward progress. Notes are not tracked. */
     boolean tracked;
+
+    /** The sections shown on this task's screen. */
     ArrayList<Section> sections;
 
     /**
@@ -146,28 +155,75 @@ public class Task {
                 ", sections=" + sections +
                 '}';
     }
+
+    /**
+     * Retrieves the task's unique identifier.
+     *
+     * @return the task ID
+     */
     public String getId() {
         return id;
     }
 
+    /**
+     * Updates the task's unique identifier.
+     *
+     * @param id the new task ID
+     */
     public void setId(String id) {
         this.id = id;
     }
+
+    /**
+     * Retrieves the task's title.
+     *
+     * @return the task title
+     */
     public String getTitle() {
         return title;
     }
+
+    /**
+     * Updates the task's title.
+     *
+     * @param title the new task title
+     */
     public void setTitle(String title) {
         this.title = title;
     }
+
+    /**
+     * Retrieves the task's description.
+     *
+     * @return the task description
+     */
     public String getDescription() {
         return description;
     }
+
+    /**
+     * Updates the task's description.
+     *
+     * @param description the new task description
+     */
     public void setDescription(String description) {
         this.description = description;
     }
+
+    /**
+     * Checks whether this task counts toward progress.
+     *
+     * @return true if the task is tracked; false otherwise
+     */
     public boolean isTracked() {
         return tracked;
     }
+
+    /**
+     * Sets whether this task counts toward progress.
+     *
+     * @param tracked true to count the task toward progress
+     */
     public void setTracked(boolean tracked) {
         this.tracked = tracked;
     }

@@ -8,13 +8,23 @@ import java.util.ArrayList;
  * the stages and tasks associated with the project.
  */
 public class Project {
-    // TODO: add the attributes and methods from the UML design
 
+    /** Unique identifier of this project. Also the name of its folder on disk. */
     private String id;
+
+    /** The name the Scout gave the project. */
     private String title;
+
+    /** The id of the template this project was created from. */
     private String templateId;
+
+    /** Version of the saved file layout, so later versions can read older files. */
     private int schemaVersion;
+
+    /** When the project was created, as text. Used to sort the home screen. */
     private String createdDate;
+
+    /** The stages of the project. Each stage holds its tasks. */
     private ArrayList<ProjectStage> stages;
 
     /**

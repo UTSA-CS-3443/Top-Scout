@@ -5,6 +5,8 @@ package edu.utsa.cs3443.topscout.model.fields;
  * Extends Field to store and manage a numerical value.
  */
 public class Number extends Field {
+
+    /** The number the Scout entered. 0 means nothing has been entered. */
     double value;
 
     /**

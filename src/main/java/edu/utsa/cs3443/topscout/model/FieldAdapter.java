@@ -33,9 +33,21 @@ import edu.utsa.cs3443.topscout.model.fields.TextArea;
  */
 public class FieldAdapter implements JsonSerializer<Field>, JsonDeserializer<Field> {
 
+    /** The seven pieces of information stored for each contact. */
     private static final String[] CONTACT_KEYS =
             {"name", "phone", "email", "street", "city", "state", "zip"};
 
+    /**
+     * Turns a Field into JSON for saving. Writes the shared properties (id, label,
+     * hint, required) plus a "type" label and the answer for that kind of field.
+     * A RawField is written back exactly as it was loaded.
+     *
+     * @param field   the field to save
+     * @param type    the type being serialized (supplied by Gson)
+     * @param context Gson's serialization context (supplied by Gson)
+     * @return the JSON for this field
+     * @throws JsonParseException if the field is a class this adapter does not know
+     */
     @Override
     public JsonElement serialize(Field field, Type type, JsonSerializationContext context) {
         if (field instanceof RawField raw) {
@@ -95,6 +107,17 @@ public class FieldAdapter implements JsonSerializer<Field>, JsonDeserializer<Fie
         return json;
     }
 
+    /**
+     * Turns JSON back into the right Field subclass by reading its "type" label.
+     * A missing type is treated as text. A type with no class yet (table, summary,
+     * resource) becomes a RawField so it is kept as written.
+     *
+     * @param element the JSON for one field
+     * @param type    the type being deserialized (supplied by Gson)
+     * @param context Gson's deserialization context (supplied by Gson)
+     * @return the matching Field subclass
+     * @throws JsonParseException if the JSON cannot be read
+     */
     @Override
     public Field deserialize(JsonElement element, Type type, JsonDeserializationContext context)
             throws JsonParseException {

@@ -6,8 +6,6 @@ import java.util.ArrayList;
  */
 public class ProjectStage {
 
-    // TODO: Add the attributes and methods from the UML design
-
     /** Unique identifier for this project stage. */
     private String id;
 

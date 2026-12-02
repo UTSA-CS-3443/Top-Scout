@@ -9,8 +9,6 @@ import java.util.ArrayList;
  */
 public class Section {
 
-    // TODO: Add the attributes and methods from the UML design
-
     /** The title displayed for this section. */
     private String title;
 

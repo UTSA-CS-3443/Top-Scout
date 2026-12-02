@@ -9,6 +9,7 @@ import java.util.HashMap;
  */
 public class Contact extends Field {
 
+    /** The contact's details, keyed by name, email, phone, street, city, state, and zip. */
     private HashMap<String, String> contactInfo;
 
     /**
@@ -58,15 +59,15 @@ public class Contact extends Field {
     }
 
     /**
-     * Checks whether all required contact information has been provided.
-     * Verifies that the inherited Field properties and all contact
-     * information values are non-empty.
+     * Checks whether the contact has been completely filled in.
+     * Verifies that the inherited Field properties and all 7 contact
+     * values (name, email, phone, street, city, state, zip) are non-empty.
      *
      * @return true if all contact information is filled; false otherwise
      */
     @Override
     public boolean isFilled() {
-        // The workbook asks for as much as reasonably possible, so a name is enough to count
+        // Every part of the contact must be filled in for it to count as filled
         return super.isFilled() && !getName().isEmpty() && !getEmail().isEmpty() && !getPhone().isEmpty() &&
                 !getStreet().isEmpty() && !getCity().isEmpty() && !getState().isEmpty() && !getZip().isEmpty();
     }

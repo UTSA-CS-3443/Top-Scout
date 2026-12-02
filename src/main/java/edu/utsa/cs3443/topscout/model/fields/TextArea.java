@@ -5,6 +5,8 @@ package edu.utsa.cs3443.topscout.model.fields;
  * Extends Field to include a value that can be entered or stored.
  */
 public class TextArea extends Field {
+
+    /** The text the Scout entered. Empty if nothing has been entered. */
     private String value;
 
     /**

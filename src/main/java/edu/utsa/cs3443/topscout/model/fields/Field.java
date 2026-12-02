@@ -2,14 +2,21 @@ package edu.utsa.cs3443.topscout.model.fields;
 
 /**
  * Represents a field in a form, storing its identifier, display label,
- * hint text, and whether the field is required.
- *
- * @author
+ * hint text, and whether the field is required. Every kind of answer
+ * (text, date, number, radio, image, contact) extends this class.
  */
 public class Field {
+
+    /** Unique identifier of this field, such as "unit-leader". */
     private String id;
+
+    /** The question or heading shown to the Scout. */
     private String label;
+
+    /** Extra guidance shown under the label. */
     private String hint;
+
+    /** True if the task cannot be complete until this field is filled. */
     private boolean required;
 
     /**

@@ -14,6 +14,15 @@ public class Date extends TextArea {
     public static final DateTimeFormatter FORMAT =
             DateTimeFormatter.ofPattern("MM/dd/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
+    /**
+     * Constructs a new Date field with the specified properties.
+     *
+     * @param id the unique identifier of the date field
+     * @param label the display label of the date field
+     * @param hint the hint or instructional text for the date field
+     * @param required whether the date field is required
+     * @param value the initial date text, written MM/dd/yyyy (or empty)
+     */
     public Date(String id, String label, String hint, boolean required, String value) {
         super(id, label, hint, required, value);
     }
