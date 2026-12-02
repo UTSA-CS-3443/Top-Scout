@@ -12,6 +12,41 @@ The idea and motivation for this kind of app comes from our own teammate Simon's
 
 ## Installation
 
+### Requirements
+- Java JDK 21 or newer
+- Internet access the first time you run the app. The included Maven wrapper downloads Maven, JavaFX, and Gson on the first run. After that it works offline.
+- Git (only if you are cloning)
+
+No other files or setup are needed. Maven is included in the repo.
+
+### Get the code
+Clone the repo:
+```bash
+git clone https://github.com/UTSA-CS-3443/Top-Scout.git
+cd Top-Scout
+```
+Or download the zip from GitHub (Code > Download ZIP), unzip it, and open a terminal in the unzipped folder.
+
+### Run the app
+Mac or Linux:
+```bash
+./mvnw clean javafx:run
+```
+Windows:
+```bash
+mvnw.cmd clean javafx:run
+```
+If Mac or Linux says "permission denied", run `sh mvnw clean javafx:run` instead (zip downloads can lose the file's execute permission).
+
+The first run takes a minute while the dependencies download. The Top Scout home screen opens when it is done.
+
+### Using the app
+1. Click **New Project** and name your Eagle project.
+2. Open each Proposal task and fill in your answers. Dates are written MM/DD/YYYY (for example 03/07/2026).
+3. Press the back arrow or the home button to save. A task's progress circle fills when all of its required fields are filled in.
+
+### Where your data is saved
+Each project is saved as its own file on your computer, in a hidden folder in your home directory: `~/.topscout/projects/` (on Windows, `C:\Users\<your name>\.topscout\projects\`). The folder is created the first time you create a project. To start fresh, delete a project from the home screen or delete that folder.
 
 
 ## Video Demonstration
@@ -19,11 +54,14 @@ The idea and motivation for this kind of app comes from our own teammate Simon's
 
 
 ## Known Issues
-We found that there are no issues in Top Scout.
+- This version covers The Proposal stage of the Eagle workbook only (Contact Information, Project Description and Benefit, Supplies and Cost, Logistics and Safety, and Project Notes). The Before The Project and After The Project stages are not included.
+- Projects are saved only on the computer where they were created. There is no sync or backup between computers.
+- While building, Maven may print a warning about the module name ending in digits. It is harmless and the app runs normally.
+- We know of no other issues.
 
 
 ## Contributors
-[Victoria Johnson](https://github.com/victoriamjohnson)
-[Alanis Stewart](https://github.com/msmorissette)
-[Simon Schoppe](https://github.com/Simon-education)
-[Izabella Belman](https://github.com/izabellabelman)
+- [Alanis Stewart](https://github.com/msmorissette)
+- [Izabella Belman](https://github.com/izabellabelman)
+- [Simon Schoppe](https://github.com/Simon-education)
+- [Victoria Johnson](https://github.com/victoriamjohnson)
